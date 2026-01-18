@@ -8,26 +8,44 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import java.nio.ByteBuffer;
 import java.util.List;
+import org.checkerframework.checker.handles.qual.Signature;
 import org.jspecify.annotations.NonNull;
 
 public class LibDaveSessionBinding {
-    static final MethodHandle daveSessionCreate;
-    static final MethodHandle daveSessionDestroy;
-    static final MethodHandle daveSessionInit;
-    static final MethodHandle daveSessionReset;
-    static final MethodHandle daveSessionSetProtocolVersion;
-    static final MethodHandle daveSessionGetProtocolVersion;
-    static final MethodHandle daveSessionGetMarshalledKeyPackage;
-    static final MethodHandle daveSessionGetKeyRatchet;
-    static final MethodHandle daveSessionGetLastEpochAuthenticator;
-    static final MethodHandle daveSessionSetExternalSender;
-    static final MethodHandle daveSessionProcessProposals;
-    static final MethodHandle daveSessionProcessCommit;
-    static final MethodHandle daveCommitResultIsIgnored;
-    static final MethodHandle daveCommitResultIsFailed;
-    static final MethodHandle daveCommitResultDestroy;
-    static final MethodHandle daveSessionProcessWelcome;
-    static final MethodHandle daveWelcomeResultDestroy;
+    static final @Signature("(MemorySegment,MemorySegment,MemorySegment,MemorySegment)MemorySegment") MethodHandle
+            daveSessionCreate;
+    static final @Signature("(MemorySegment)void") MethodHandle daveSessionDestroy;
+    static final @Signature("(MemorySegment,short,long,MemorySegment)void") MethodHandle daveSessionInit;
+    static final @Signature("(MemorySegment)void") MethodHandle daveSessionReset;
+    static final @Signature("(MemorySegment,short)void") MethodHandle daveSessionSetProtocolVersion;
+    static final @Signature("(MemorySegment)short") MethodHandle daveSessionGetProtocolVersion;
+    static final @Signature("(MemorySegment,MemorySegment,MemorySegment)void") MethodHandle
+            daveSessionGetMarshalledKeyPackage;
+    static final @Signature("(MemorySegment,MemorySegment)MemorySegment") MethodHandle daveSessionGetKeyRatchet;
+    static final @Signature("(MemorySegment,MemorySegment,MemorySegment)void") MethodHandle
+            daveSessionGetLastEpochAuthenticator;
+    static final @Signature({"(MemorySegment,MemorySegment,int)void", "(MemorySegment,MemorySegment,long)void"})
+    MethodHandle daveSessionSetExternalSender;
+    static final @Signature({
+        "(MemorySegment,MemorySegment,int,MemorySegment,int,MemorySegment,MemorySegment)void",
+        "(MemorySegment,MemorySegment,long,MemorySegment,int,MemorySegment,MemorySegment)void",
+        "(MemorySegment,MemorySegment,int,MemorySegment,long,MemorySegment,MemorySegment)void",
+        "(MemorySegment,MemorySegment,long,MemorySegment,long,MemorySegment,MemorySegment)void",
+    }) MethodHandle daveSessionProcessProposals;
+    static final @Signature({
+        "(MemorySegment,MemorySegment,int)MemorySegment",
+        "(MemorySegment,MemorySegment,long)MemorySegment",
+    }) MethodHandle daveSessionProcessCommit;
+    static final @Signature("(MemorySegment)boolean") MethodHandle daveCommitResultIsIgnored;
+    static final @Signature("(MemorySegment)boolean") MethodHandle daveCommitResultIsFailed;
+    static final @Signature("(MemorySegment)void") MethodHandle daveCommitResultDestroy;
+    static final @Signature({
+        "(MemorySegment,MemorySegment,int,MemorySegment,int)MemorySegment",
+        "(MemorySegment,MemorySegment,long,MemorySegment,int)MemorySegment",
+        "(MemorySegment,MemorySegment,int,MemorySegment,long)MemorySegment",
+        "(MemorySegment,MemorySegment,long,MemorySegment,long)MemorySegment",
+    }) MethodHandle daveSessionProcessWelcome;
+    static final @Signature("(MemorySegment)void") MethodHandle daveWelcomeResultDestroy;
 
     static {
         try {

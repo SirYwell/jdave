@@ -7,10 +7,11 @@ import static java.lang.foreign.ValueLayout.ADDRESS;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
+import org.checkerframework.checker.handles.qual.Signature;
 import org.jspecify.annotations.NonNull;
 
 public class LibDaveKeyRatchetBinding {
-    private static final MethodHandle destroyKeyRatchet;
+    private static final @Signature("(MemorySegment)void") MethodHandle destroyKeyRatchet;
 
     static {
         try {

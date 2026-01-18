@@ -8,17 +8,28 @@ import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
+import org.checkerframework.checker.handles.qual.Signature;
 import org.jspecify.annotations.NonNull;
 
 public class LibDaveEncryptorBinding {
-    static final MethodHandle daveEncryptorCreate;
-    static final MethodHandle daveEncryptorDestroy;
-    static final MethodHandle daveEncryptorSetKeyRatchet;
-    static final MethodHandle daveEncryptorSetPassthroughMode;
-    static final MethodHandle daveEncryptorGetProtocolVersion;
-    static final MethodHandle daveEncryptorGetMaxCiphertextByteSize;
-    static final MethodHandle daveEncryptorEncrypt;
-    static final MethodHandle daveEncryptorAssignSsrcToCodec;
+    static final @Signature("()MemorySegment") MethodHandle daveEncryptorCreate;
+    static final @Signature("(MemorySegment)void") MethodHandle daveEncryptorDestroy;
+    static final @Signature("(MemorySegment,MemorySegment)void") MethodHandle daveEncryptorSetKeyRatchet;
+    static final @Signature("(MemorySegment,boolean)void") MethodHandle daveEncryptorSetPassthroughMode;
+    static final @Signature("(MemorySegment)short") MethodHandle daveEncryptorGetProtocolVersion;
+    static final @Signature({
+        "(MemorySegment,int,int)int",
+        "(MemorySegment,int,int)long",
+        "(MemorySegment,int,long)int",
+        "(MemorySegment,int,long)long"
+    }) MethodHandle daveEncryptorGetMaxCiphertextByteSize;
+    static final @Signature({
+        "(MemorySegment,int,int,MemorySegment,int,MemorySegment,int,MemorySegment)int",
+        "(MemorySegment,int,int,MemorySegment,int,MemorySegment,long,MemorySegment)int",
+        "(MemorySegment,int,int,MemorySegment,long,MemorySegment,int,MemorySegment)int",
+        "(MemorySegment,int,int,MemorySegment,long,MemorySegment,long,MemorySegment)int"
+    }) MethodHandle daveEncryptorEncrypt;
+    static final @Signature("(MemorySegment,int,int)void") MethodHandle daveEncryptorAssignSsrcToCodec;
 
     static {
         try {

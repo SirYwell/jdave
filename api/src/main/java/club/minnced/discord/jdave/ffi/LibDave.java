@@ -9,6 +9,8 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import org.checkerframework.checker.handles.qual.Layout;
+import org.checkerframework.checker.handles.qual.Signature;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,19 +18,19 @@ import org.slf4j.LoggerFactory;
 public class LibDave {
     static final Linker LINKER = Linker.nativeLinker();
     static final SymbolLookup SYMBOL_LOOKUP;
-    public static final MemoryLayout C_SIZE;
+    public static final @Layout({"i", "l"}) MemoryLayout C_SIZE;
 
     static {
         SYMBOL_LOOKUP = NativeLibraryLoader.getSymbolLookup();
-        C_SIZE = LINKER.canonicalLayouts().get("size_t");
+        C_SIZE = (@Layout({"i", "l"}) MemoryLayout) LINKER.canonicalLayouts().get("size_t");
     }
 
     private LibDave() {}
 
     static final Logger log = LoggerFactory.getLogger(LibDave.class);
-    static final MethodHandle daveMaxSupportedProtocolVersion;
-    static final MethodHandle daveSetLogSinkCallback;
-    static final MethodHandle free;
+    static final @Signature("()short") MethodHandle daveMaxSupportedProtocolVersion;
+    static final @Signature("(MemorySegment)void") MethodHandle daveSetLogSinkCallback;
+    static final @Signature("(MemorySegment)void") MethodHandle free;
 
     static {
         try {

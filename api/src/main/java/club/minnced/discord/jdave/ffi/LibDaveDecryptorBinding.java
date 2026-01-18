@@ -8,16 +8,27 @@ import club.minnced.discord.jdave.DaveMediaType;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
+import org.checkerframework.checker.handles.qual.Signature;
 import org.jspecify.annotations.NonNull;
 
 public class LibDaveDecryptorBinding {
 
-    static final MethodHandle daveDecryptorCreate;
-    static final MethodHandle daveDecryptorDestroy;
-    static final MethodHandle daveDecryptorGetMaxPlaintextByteSize;
-    static final MethodHandle daveDecryptorDecrypt;
-    static final MethodHandle daveDecryptorTransitionToKeyRatchet;
-    static final MethodHandle daveDecryptorTransitionToPassthroughMode;
+    static final @Signature("()MemorySegment") MethodHandle daveDecryptorCreate;
+    static final @Signature("(MemorySegment)void") MethodHandle daveDecryptorDestroy;
+    static final @Signature({
+        "(MemorySegment,int,int)int",
+        "(MemorySegment,int,int)long",
+        "(MemorySegment,int,long)int",
+        "(MemorySegment,int,long)long"
+    }) MethodHandle daveDecryptorGetMaxPlaintextByteSize;
+    static final @Signature({
+        "(MemorySegment,int,MemorySegment,int,MemorySegment,int,MemorySegment)int",
+        "(MemorySegment,int,MemorySegment,int,MemorySegment,long,MemorySegment)int",
+        "(MemorySegment,int,MemorySegment,long,MemorySegment,int,MemorySegment)int",
+        "(MemorySegment,int,MemorySegment,long,MemorySegment,long,MemorySegment)int"
+    }) MethodHandle daveDecryptorDecrypt;
+    static final @Signature("(MemorySegment,MemorySegment)void") MethodHandle daveDecryptorTransitionToKeyRatchet;
+    static final @Signature("(MemorySegment,boolean)void") MethodHandle daveDecryptorTransitionToPassthroughMode;
 
     static {
         try {
