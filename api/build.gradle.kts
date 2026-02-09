@@ -18,15 +18,7 @@ dependencies {
 
 tasks.withType<JavaCompile> {
     options.isFork = true
-    options.compilerArgs =
-        listOf(
-            "-processor",
-            "org.checkerframework.common.value.ValueChecker",
-            "-processor",
-            "org.checkerframework.common.reflection.ClassValChecker",
-            "-processor",
-            "org.checkerframework.checker.handles.HandleChecker",
-        )
+    options.compilerArgs = listOf("-processor", "de.sirywell.handlechecker.HandleChecker")
     options.forkOptions.jvmArgs =
         listOf(
             "--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",

@@ -5,10 +5,10 @@ import static club.minnced.discord.jdave.ffi.NativeUtils.toSizeT;
 import static java.lang.foreign.ValueLayout.*;
 
 import club.minnced.discord.jdave.DaveMediaType;
+import de.sirywell.handlechecker.qual.Signature;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
-import org.checkerframework.checker.handles.qual.Signature;
 import org.jspecify.annotations.NonNull;
 
 public class LibDaveDecryptorBinding {

@@ -4,11 +4,12 @@ import static club.minnced.discord.jdave.ffi.LibDave.*;
 import static club.minnced.discord.jdave.ffi.NativeUtils.toSizeT;
 import static java.lang.foreign.ValueLayout.*;
 
+import de.sirywell.handlechecker.qual.Signature;
 import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import java.nio.ByteBuffer;
 import java.util.List;
-import org.checkerframework.checker.handles.qual.Signature;
+import org.checkerframework.common.value.qual.IntVal;
 import org.jspecify.annotations.NonNull;
 
 public class LibDaveSessionBinding {
@@ -345,7 +346,8 @@ public class LibDaveSessionBinding {
     private static MemorySegment getByteArrayFromRawParts(
             @NonNull MemorySegment arrayPtr, @NonNull MemorySegment sizePtr) {
         long size = readSize(sizePtr);
-        AddressLayout arrayLayout = ADDRESS.withTargetLayout(MemoryLayout.sequenceLayout(size, JAVA_BYTE));
+        AddressLayout arrayLayout =
+                ADDRESS.withTargetLayout(MemoryLayout.sequenceLayout((@IntVal(0) long) size, JAVA_BYTE));
         return arrayPtr.get(arrayLayout, 0).asSlice(0, size);
     }
 

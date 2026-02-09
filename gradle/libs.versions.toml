@@ -9,7 +9,7 @@ slf4j-api = "org.slf4j:slf4j-api:2.0.17"
 spotless = "com.diffplug.spotless:spotless-plugin-gradle:7.2.1"
 checkerframework-qual = "io.github.eisop:checker-qual:3.49.5-eisop1-SNAPSHOT"
 checkerframework = "io.github.eisop:checker:3.49.5-eisop1-SNAPSHOT"
-handle-checker = "de.sirywell:handles-checker:0.1-SNAPSHOT"
+handle-checker = "de.sirywell:handle-checker:0.1-SNAPSHOT"
 
 [plugins]
 version-catalog-update = "nl.littlerobots.version-catalog-update:1.0.1"
